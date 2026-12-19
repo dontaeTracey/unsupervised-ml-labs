@@ -30,6 +30,8 @@ Two hands-on unsupervised learning projects in Python: customer segmentation wit
 
 **Result:** five segments with a clear inverse relationship between price and quantity.
 
+![Five customer segments by average quantity and price](images/lab1_segments.png)
+
 | Segment | Avg quantity | Avg price | Transactions |
 |---|---|---|---|
 | Standard retail customers | 8.1 | 2.01 | 323,615 |
@@ -54,13 +56,15 @@ Two hands-on unsupervised learning projects in Python: customer segmentation wit
 
 **Steps**
 1. Explored the structure: 21 columns, almost no missing values (one row missing artist, album and track name).
-2. Dropped text columns (track ID, artist, album, track name, genre), removed the incomplete row, and standardised the numeric features.
+2. Dropped the row-number column and the text columns (track ID, artist, album, track name, genre), removed the incomplete row, and standardised the 15 numeric features.
 3. Applied PCA with 2 components and reported the explained variance.
 4. Plotted the 2D result, then coloured three contrasting genres (classical, death metal, pop) to check whether the components capture real differences in sound.
 
-**Result:** the first two components keep **28.5%** of the variance (PC1 18.75%, PC2 9.75%). Even so, genres separate clearly: classical sits on the negative side of PC1, away from pop and death metal, and PC2 separates death metal from pop.
+**Result:** the first two components keep **30.3%** of the variance (PC1 20.0%, PC2 10.3%). Even so, genres separate clearly: classical sits on the negative side of PC1, away from pop and death metal, and PC2 separates death metal from pop.
 
-![PCA scatter of all tracks](images/lab2_pca_scatter.png)
+PC1 broadly measures loud, energetic tracks against quiet, acoustic ones. PC2 broadly measures danceable, upbeat tracks against long, instrumental ones.
+
+![All tracks after PCA, shown as a density map](images/lab2_pca_all_tracks.png)
 
 ![PCA coloured by genre](images/lab2_pca_by_genre.png)
 
